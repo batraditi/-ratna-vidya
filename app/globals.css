@@ -1,0 +1,207 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --midnight: #0D0F1A;
+  --deep-navy: #12152B;
+  --amethyst: #6B3FA0;
+  --amethyst-light: #8B5FC0;
+  --gold: #C9A84C;
+  --gold-light: #E8C87A;
+  --pearl: #F0EBE3;
+  --pearl-dim: #C8C2BA;
+  --lavender: #A89BC2;
+  --lavender-dim: #6B6080;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--midnight);
+  color: var(--pearl);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 25% 40%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 50% 10%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 25%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 85% 55%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 40% 70%, rgba(255,255,255,0.2) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 60% 85%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 15% 80%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 90%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 35% 55%, rgba(201,168,76,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 75% 45%, rgba(168,155,194,0.3) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.font-display { font-family: 'Cormorant Garamond', serif; }
+.font-mono-custom { font-family: 'JetBrains Mono', monospace; }
+
+@keyframes gemPulse {
+  0%, 100% { filter: drop-shadow(0 0 8px currentColor) drop-shadow(0 0 20px currentColor); opacity: 1; }
+  50% { filter: drop-shadow(0 0 16px currentColor) drop-shadow(0 0 40px currentColor); opacity: 0.85; }
+}
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(60px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(60px) rotate(-360deg); }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-gem-pulse { animation: gemPulse 3s ease-in-out infinite; }
+.animate-fade-up { animation: fadeUp 0.6s ease-out forwards; }
+.animate-scale-in { animation: scaleIn 0.5s ease-out forwards; }
+.animate-orbit { animation: orbit 8s linear infinite; }
+.animate-spin-slow { animation: spin-slow 20s linear infinite; }
+
+.text-shimmer {
+  background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--pearl), var(--gold-light), var(--gold));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+.glass-card {
+  background: rgba(18, 21, 43, 0.7);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(168, 155, 194, 0.15);
+}
+.glass-card-hover {
+  background: rgba(18, 21, 43, 0.7);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(168, 155, 194, 0.15);
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+.glass-card-hover:hover {
+  border-color: rgba(201, 168, 76, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(107, 63, 160, 0.2);
+}
+
+.gem-input {
+  background: rgba(18, 21, 43, 0.8);
+  border: 1px solid rgba(168, 155, 194, 0.2);
+  color: var(--pearl);
+  border-radius: 8px;
+  padding: 12px 16px;
+  width: 100%;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.gem-input:focus {
+  border-color: var(--amethyst-light);
+  box-shadow: 0 0 0 3px rgba(107, 63, 160, 0.15);
+}
+.gem-input option { background: #12152B; color: var(--pearl); }
+
+.need-pill {
+  background: rgba(18, 21, 43, 0.6);
+  border: 1px solid rgba(168, 155, 194, 0.2);
+  color: var(--pearl-dim);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  font-family: 'Inter', sans-serif;
+}
+.need-pill:hover { border-color: var(--lavender); color: var(--pearl); }
+.need-pill.selected {
+  background: rgba(107, 63, 160, 0.3);
+  border-color: var(--amethyst-light);
+  color: var(--pearl);
+  box-shadow: 0 0 12px rgba(107, 63, 160, 0.25);
+}
+
+.step-dot {
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(168, 155, 194, 0.3);
+  transition: all 0.3s ease;
+  width: 8px;
+}
+.step-dot.active {
+  background: var(--gold);
+  box-shadow: 0 0 8px rgba(201, 168, 76, 0.6);
+  width: 24px;
+}
+.step-dot.done { background: var(--amethyst); }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--amethyst), #4A2870);
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  color: var(--pearl);
+  border-radius: 8px;
+  padding: 14px 32px;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.02em;
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--amethyst-light), #6B3FA0);
+  box-shadow: 0 4px 24px rgba(107, 63, 160, 0.4);
+  transform: translateY(-1px);
+}
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid rgba(168, 155, 194, 0.2);
+  color: var(--pearl-dim);
+  border-radius: 8px;
+  padding: 14px 24px;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-ghost:hover { border-color: rgba(168, 155, 194, 0.4); color: var(--pearl); }
+
+.gem-divider {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(168, 155, 194, 0.2), transparent);
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--midnight); }
+::-webkit-scrollbar-thumb { background: rgba(107, 63, 160, 0.5); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--amethyst); }
